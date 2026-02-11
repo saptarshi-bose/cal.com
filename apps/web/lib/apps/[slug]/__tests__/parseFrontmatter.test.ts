@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseFrontmatter } from "../getStaticProps";
+import { parseFrontmatter } from "../parseFrontmatter";
 
 describe("parseFrontmatter", () => {
   describe("valid frontmatter parsing", () => {
