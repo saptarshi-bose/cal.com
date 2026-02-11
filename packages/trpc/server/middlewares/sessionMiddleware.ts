@@ -7,18 +7,7 @@ import { middleware } from "../trpc";
 export const isAuthed = middleware(async ({ ctx, next }) => {
   const middlewareStart = performance.now();
 
-  let user;
-  let session;
-  try {
-    ({ user, session } = await getUserSession(ctx));
-  } catch (error) {
-    if (error instanceof TRPCError) throw error;
-    const message = error instanceof Error ? error.message : "Unknown error";
-    if (message === "Profile not found or not authorized") {
-      throw new TRPCError({ code: "UNAUTHORIZED", message });
-    }
-    throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message });
-  }
+  const { user, session } = await getUserSession(ctx);
 
   const middlewareEnd = performance.now();
   logger.debug("Perf:t.isAuthed", middlewareEnd - middlewareStart);
