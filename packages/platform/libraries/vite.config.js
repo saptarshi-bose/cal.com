@@ -50,8 +50,6 @@ export default defineConfig({
       fileName: "calcom-lib",
     },
     commonjsOptions: {
-      dynamicRequireRoot: "../../../apps/web",
-      dynamicRequireTargets: ["next-i18next.config.js"],
       ignoreDynamicRequires: true,
       include: ["../../prisma/client/**"],
     },
