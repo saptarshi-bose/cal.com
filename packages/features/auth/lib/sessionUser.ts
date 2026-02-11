@@ -38,12 +38,12 @@ export async function getUserFromSession<TContext extends { req?: { url?: string
 
   logger.debug(
     `getUserFromSession: enriched user with profile - ${ctx.req?.url}`,
-    safeStringify({ user, userFromDb, upId })
+    safeStringify({ userId: user.id, upId })
   );
 
   const { email, username, id, uuid } = user;
   if (!email || !id) {
-    return null; // should we return null here?
+    return null;
   }
 
   const userMetaData = userMetadata.parse(user.metadata || {});
@@ -123,7 +123,7 @@ export const getUserSession = async <
   if (session) {
     let upId = session.upId;
     if (!upId) {
-      upId = foundProfile?.upId ?? `usr-${user?.id}`;
+      upId = foundProfile?.upId ?? (user?.id ? `usr-${user.id}` : undefined);
     }
 
     if (!upId) {
